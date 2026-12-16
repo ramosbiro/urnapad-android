@@ -1,5 +1,6 @@
 package br.com.ramos.urnapad;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.OnBackPressedCallback;
@@ -22,4 +23,17 @@ public class MainActivity extends BridgeActivity {
             }
         });
     }
+
+    @Override
+    public void onResume() { super.onResume(); Atualizador.voltou(this); }
+
+    @Override
+    public void onStop() { super.onStop(); Atualizador.aoSair(this); }
+
+    // Abrir o compartilhamento, um arquivo ou outra tela não é "sair do app"
+    @Override
+    public void startActivity(Intent i, Bundle o) { Atualizador.segurar = true; super.startActivity(i, o); }
+
+    @Override
+    public void startActivityForResult(Intent i, int cod, Bundle o) { Atualizador.segurar = true; super.startActivityForResult(i, cod, o); }
 }

@@ -24,6 +24,7 @@ public class PrintPlugin extends Plugin {
         final String jobName = call.getString("name", "Urnapad");
         getActivity().runOnUiThread(() -> {
             try {
+                Atualizador.segurar = true; // a tela de impressão cobre o app, mas a pessoa vai voltar
                 PrintManager pm = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
                 WebView webView = getBridge().getWebView();
                 webView.setBackgroundColor(android.graphics.Color.WHITE); // senão a margem da folha sai escura

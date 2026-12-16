@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Somente na distribuição direta (APK): permite o app instalar o APK de atualização escolhido pelo usuário.
-     A versão da Google Play NÃO inclui esta permissão (política da loja). -->
+<!-- Só na versão baixada do site: conferir, baixar e instalar a própria atualização.
+     A versão da Google Play não leva nada disto; lá quem atualiza é a loja. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <application><receiver android:name=".Atualizador$Resultado" android:exported="false" /></application>
 </manifest>
