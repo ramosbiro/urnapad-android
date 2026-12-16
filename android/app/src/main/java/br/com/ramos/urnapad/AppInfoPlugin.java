@@ -50,6 +50,19 @@ public class AppInfoPlugin extends Plugin {
         call.resolve(r);
     }
 
+    /** País pela rede do celular, pelo chip e pela região do sistema. Não usa localização nem pede permissão. */
+    @PluginMethod
+    public void regiao(PluginCall call) {
+        JSObject r = new JSObject();
+        try {
+            android.telephony.TelephonyManager t = (android.telephony.TelephonyManager) getContext().getSystemService(android.content.Context.TELEPHONY_SERVICE);
+            r.put("rede", t.getNetworkCountryIso());
+            r.put("chip", t.getSimCountryIso());
+        } catch (Exception e) { /* aparelho sem telefonia: vale a região do sistema */ }
+        r.put("sistema", android.content.res.Resources.getSystem().getConfiguration().getLocales().get(0).getCountry());
+        call.resolve(r);
+    }
+
     /** Barras do sistema na cor do tema escolhido no app. */
     @PluginMethod
     public void barras(PluginCall call) {
