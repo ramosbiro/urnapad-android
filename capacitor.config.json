@@ -1,5 +1,8 @@
 {
-  "appId": "br.com.ramos.colinha",
-  "appName": "Colinha Eleitoral",
-  "webDir": "www"
+  "appId": "br.com.ramos.urnapad",
+  "appName": "Urnapad",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#090d16"
+  }
 }

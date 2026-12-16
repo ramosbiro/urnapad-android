@@ -1,4 +1,4 @@
-package br.com.ramos.colinha;
+package br.com.ramos.urnapad;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -63,6 +63,37 @@ public class AppInfoPlugin extends Plugin {
         } catch (Exception e) {
             call.reject("Não foi possível ler as informações do app: " + e.getMessage());
         }
+    }
+
+    /** Cópia das listas no lado nativo. commit() só volta depois de gravar em disco. */
+    @PluginMethod
+    public void guardar(PluginCall call) {
+        boolean ok = getContext().getSharedPreferences("urnapad", android.content.Context.MODE_PRIVATE)
+                .edit().putString("listas", call.getString("texto", "")).commit();
+        if (ok) call.resolve(); else call.reject("Não foi possível gravar.");
+    }
+
+    @PluginMethod
+    public void ler(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("texto", getContext().getSharedPreferences("urnapad", android.content.Context.MODE_PRIVATE).getString("listas", ""));
+        call.resolve(r);
+    }
+
+    /** Barras do sistema na cor do tema escolhido no app. */
+    @PluginMethod
+    public void barras(PluginCall call) {
+        final boolean escuro = Boolean.TRUE.equals(call.getBoolean("escuro", true));
+        final int cor = android.graphics.Color.parseColor(call.getString("cor", "#090d16"));
+        getActivity().runOnUiThread(() -> {
+            android.view.Window w = getActivity().getWindow();
+            w.getDecorView().setBackgroundColor(cor);
+            ((android.view.View) getBridge().getWebView().getParent()).setBackgroundColor(cor);
+            androidx.core.view.WindowInsetsControllerCompat c = androidx.core.view.WindowCompat.getInsetsController(w, w.getDecorView());
+            c.setAppearanceLightStatusBars(!escuro);
+            c.setAppearanceLightNavigationBars(!escuro);
+            call.resolve();
+        });
     }
 
     /** Abre o seletor de arquivos do Android para escolher o APK. */

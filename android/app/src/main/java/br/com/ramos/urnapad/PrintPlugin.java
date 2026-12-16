@@ -1,4 +1,4 @@
-package br.com.ramos.colinha;
+package br.com.ramos.urnapad;
 
 import android.content.Context;
 import android.print.PrintAttributes;
@@ -21,11 +21,12 @@ public class PrintPlugin extends Plugin {
 
     @PluginMethod
     public void print(final PluginCall call) {
-        final String jobName = call.getString("name", "Colinha Eleitoral");
+        final String jobName = call.getString("name", "Urnapad");
         getActivity().runOnUiThread(() -> {
             try {
                 PrintManager pm = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
                 WebView webView = getBridge().getWebView();
+                webView.setBackgroundColor(android.graphics.Color.WHITE); // senão a margem da folha sai escura
                 PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter(jobName);
                 pm.print(jobName, adapter, new PrintAttributes.Builder()
                         .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
